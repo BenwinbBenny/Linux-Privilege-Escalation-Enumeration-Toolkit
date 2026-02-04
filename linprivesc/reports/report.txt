@@ -1,0 +1,48 @@
+============================================================
+System Information
+============================================================
+  User: www-data
+  UID: 33
+  Groups: [33]
+  OS: Linux-5.4.0-148-generic-x86_64-with-glibc2.31
+  Kernel: 5.4.0-148-generic
+
+============================================================
+SUID / SGID Binaries
+============================================================
+  [HIGH] /usr/bin/find (GTFOBins candidate)
+  [HIGH] /usr/bin/vim.basic (GTFOBins candidate)
+  [HIGH] /usr/bin/bash (GTFOBins candidate)
+
+============================================================
+Weak Permissions
+============================================================
+  [!] World Writable Files:
+  /etc/passwd.bak
+  /var/www/html/config.php
+
+  [!] World Writable Directories:
+  /var/tmp
+  /opt/backup
+
+============================================================
+Cron Job Vulnerabilities
+============================================================
+  [INFO] Found cron config: /etc/crontab
+  [HIGH] Writable cron file: /etc/crontab
+  [INFO] Found cron config: /etc/cron.d
+  [HIGH] Writable cron script: /etc/cron.d/backup
+
+============================================================
+Misconfigured Services
+============================================================
+  [SERVICE] apache2.service                         enabled
+  [SERVICE] mysql.service                           enabled
+  [SERVICE] backup.service                          enabled
+  [SERVICE] docker.service                          enabled
+
+============================================================
+Kernel Vulnerability Check
+============================================================
+  Kernel Version: 5.4.0-148-generic
+  [HIGH] Outdated kernel detected — possible privilege escalation CVEs.
