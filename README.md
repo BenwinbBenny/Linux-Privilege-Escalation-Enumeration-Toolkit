@@ -44,7 +44,44 @@ linprivesc/
 - Linux OS  
 - Python **3.6+**  
 - Standard user access  
-  - Root access is **not required**, but will increase findings
+- Root access is **not required**, but will increase findings
+---
+### 🔄 Code Execution Flow
+
+   flowchart
+  
+    A[Start: main.py] --> B[Initialize Reporter]
+    B --> C[Load GTFOBins List]
+
+    C --> D[System Information Scan]
+    D --> D1[Collect User / UID / Groups]
+    D --> D2[Detect OS & Kernel Version]
+
+    D --> E[SUID / SGID Scan]
+    E --> E1[Enumerate SUID Binaries]
+    E1 --> E2[Compare with GTFOBins]
+    E2 --> E3[Flag High-Value Targets]
+
+    E --> F[Permission Scan]
+    F --> F1[Find World-Writable Files]
+    F --> F2[Find World-Writable Directories]
+
+    F --> G[Cron Job Scan]
+    G --> G1[Enumerate Cron Jobs]
+    G --> G2[Detect Writable Cron Files / Scripts]
+
+    G --> H[Service Scan]
+    H --> H1[Enumerate systemd Services]
+    H --> H2[Check Writable Service Files]
+
+    H --> I[Kernel Vulnerability Check]
+    I --> I1[Compare Kernel Version]
+    I1 --> I2[Flag Potential CVE Exposure]
+
+    I --> J[Generate Report]
+    J --> K[Write to reports/report.txt]
+    K --> L[End]
+
 
 ### Run the Tool
 
